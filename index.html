@@ -52,6 +52,8 @@
     font-size:13.5px;text-decoration:none;direction:ltr}
   .lnk:hover{text-decoration:underline}
 
+  .shown{color:var(--mu);font-size:13px;margin:10px 2px 0;line-height:1.7}
+
   .msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--mu);font-size:14px}
 
   .foot{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 30px;color:var(--mu);font-size:13px;text-align:center}
@@ -72,6 +74,7 @@
   </header>
 
   <section class="counts" id="counts" aria-label="العدادات"></section>
+  <p class="shown" id="shown"></p>
 
   <h2>الوكلاء <i>·</i></h2>
   <div id="agents"><div class="msg" id="msg">بيحمّل البيانات…</div></div>
@@ -120,6 +123,9 @@
     }).join("");
 
     var agents = Array.isArray(state.agents) ? state.agents : [];
+    document.getElementById("shown").textContent =
+      "معروض هنا " + agents.length + " من " + c.agents_total +
+      " — الباقي مسجل ومفيش له مخرج متحقق معروض بعد.";
     var host = document.getElementById("agents");
     if (!agents.length) {
       host.innerHTML = '<div class="msg">مفيش وكلاء في الملف.</div>';
